@@ -59,8 +59,13 @@ const testApiConnection = async (geminiService) => {
         const testResponse = await geminiService.processMessage('Olá, pode me confirmar se está funcionando?');
         
         if (testResponse) {
+            // ✅ Corrigido: testResponse agora é um objeto com estrutura
+            const responseText = typeof testResponse === 'object' && testResponse.message 
+                ? testResponse.message 
+                : String(testResponse);
+                
             logger.info('✅ API Gemini conectada e respondendo corretamente!', {
-                testResponse: testResponse.substring(0, 100) // Mostra apenas os primeiros 100 caracteres
+                testResponse: responseText.substring(0, 100) // Mostra apenas os primeiros 100 caracteres
             });
             return true;
         }
